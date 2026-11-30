@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WataLite - © 2026 WataLite. All Rights Reserved.</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#eef2f7}
+header{background:#0a4a6b;color:#fff;padding:14px;text-align:center;font-size:22px;font-weight:bold;position:sticky;top:0;z-index:10}
+header span{color:#ffc107}
+.container{max-width:480px;margin:auto;padding:12px;padding-bottom:95px}
+.card{background:#fff;border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+input,select,textarea{width:100%;padding:11px;margin:6px 0 10px;border:1px solid #ddd;border-radius:10px;font-size:15px}
+label{font-size:13px;font-weight:bold}
+button{width:100%;padding:12px;border:0;border-radius:10px;font-size:16px;font-weight:bold;cursor:pointer}
+.btn-yellow{background:#ffc107;color:#000}
+.btn-blue{background:#0a4a6b;color:#fff}
+.btn-gray{background:#eee;color:#333}
+.btn-red{background:#d00;color:#fff}
+.small{font-size:13px;text-align:center;margin-top:8px}
+.small a{color:#0a4a6b;font-weight:bold;cursor:pointer}
+.red{color:#d00;font-weight:bold;font-size:13px;text-align:center;margin:6px 0}
+.link{color:#0a4a6b;font-size:12px;cursor:pointer;text-decoration:underline}
+.chat{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #eee;cursor:pointer}
+.avatar{width:48px;height:48px;border-radius:50%;background:#ddd;display:flex;align-items:center;justify-content:center;font-weight:bold;color:#0a4a6b;font-size:20px;flex-shrink:0}
+.actions{display:flex;justify-content:space-around;padding-top:10px;color:#555;font-size:14px;cursor:pointer}
+.actions span.active{color:#d00;font-weight:bold}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #ddd;max-width:480px;margin:auto;z-index:10}
+nav div{text-align:center;font-size:11px;cursor:pointer;color:#666}
+nav div.active{color:#0a4a6b;font-weight:bold}
+nav div i{font-size:20px;display:block}
+.hidden{display:none!important}
+.legal{font-size:13px;line-height:1.6;color:#333}
+.footer{font-size:11px;color:#888;text-align:center;margin-top:15px}
+.live-box{background:#000;color:#fff;border-radius:12px;padding:20px;text-align:center;margin-top:10px}
+.profile-head{text-align:center;padding:10px 0}
+.profile-head .avatar{width:80px;height:80px;font-size:32px;margin:0 auto 10px}
+.badge-founder{background:#ffc107;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold;display:inline-block;margin-top:6px}
+</style>
+</head>
+<body>
+<header>Wata<span>Lite</span></header>
+
+<!-- SIGN UP -->
+<div id="signup" class="container">
+<div class="card">
+<h2>Join WataLite</h2>
+<p style="color:#666;font-size:14px">Create your account to get started</p><br>
+<label>First Name</label><input id="first" placeholder="First Name">
+<label>Last Name</label><input id="last" placeholder="Last Name">
+<label>Birthday</label><input type="date" id="dob">
+<label>Gender</label><select id="gender"><option value="">Select gender</option><option>Male</option><option>Female</option><option>Other</option></select>
+<label>Phone Number</label><input id="phone" placeholder="+211 9XX XXX XXX">
+<label>Password</label><input id="pass" type="password" placeholder="Password (min 6 letters)">
+<p class="red">WataLite is for 18+ and above</p>
+<p id="ageError" class="red hidden">You must be 18+ and above to join WataLite.</p>
+<p id="signupError" class="red hidden"></p>
+<label style="font-weight:normal;font-size:13px"><input type="checkbox" id="agree" style="width:auto"> I agree to the <span class="link" onclick="openLegal('terms')">Terms</span> and <span class="link" onclick="openLegal('privacy')">Privacy Policy</span></label><br><br>
+<button class="btn-yellow" onclick="signup()">Create Account</button>
+<p class="small">Already have an account? <a onclick="showLogin()">Log in</a></p>
+<p class="footer">© 2026 WataLite. All Rights Reserved.<br>WataLite is an original app. Not affiliated with Facebook / Meta.<br>Built in Juba, South Sudan by Richard Gulish.</p>
+</div>
+</div>
+
+<!-- LOGIN -->
+<div id="login" class="container hidden">
+<div class="card">
+<h2>Welcome back</h2><br>
+<label>Phone Number</label><input id="loginPhone" placeholder="+211 9XX XXX XXX">
+<label>Password</label><input id="loginPass" type="password" placeholder="Password">
+<button class="btn-yellow" onclick="login()">Log In</button>
+<p class="small">No account? <a onclick="showSignup()">Create account</a></p>
+<p id="loginError" class="red hidden">Wrong phone or password.</p>
+</div>
+</div>
+
+<!-- HOME -->
+<div id="home" class="container hidden">
+<div class="card">
+<h3 id="welcome">Hello 👋</h3>
+<p style="font-size:14px;color:#666">Welcome to WataLite - Juba, South Sudan</p><br>
+<textarea id="postText" placeholder="What's on your mind?"></textarea>
+<button class="btn-blue" onclick="post()">Post</button>
+<br><br>
+<button class="btn-red" onclick="goLive()">🔴 Go Live</button>
+<div id="liveArea"></div>
+<div id="posts"></div>
+</div>
+</div>
+
+<!-- CHATS -->
+<div id="chatsPage" class="container hidden">
+<div class="card">
+<h3>Chats</h3>
+<div class="chat"><div class="avatar">G</div><div><b>Gulish - Founder</b><br><span style="font-size:13px;color:#666">Hello, welcome to WataLite</span></div></div>
+<div class="chat"><div class="avatar">W</div><div><b>WataLite Support</b><br><span style="font-size:13px;color:#666">How can we help you?</span></div></div>
+</div>
+</div>
+
+<!-- PROFILE -->
+<div id="profilePage" class="container hidden">
+<div class="card">
+<div class="profile-head">
+<div class="avatar" id="profileAvatar">R</div>
+<h2 id="profileName">Richard Gulish</h2>
+<p id="profilePhone" style="color:#666;font-size:14px"></p>
+<span class="badge-founder">Founder of WataLite</span>
+</div>
+<p style="font-size:14px;text-align:center;color:#444;margin-top:10px">Built in Juba, South Sudan by Richard Gulish.<br>Connecting South Sudan to the world.</p>
+<br>
+<button class="btn-gray" onclick="logout()">Log Out</button>
+<p class="footer">© 2026 WataLite. All Rights Reserved.</p>
+</div>
+</div>
+
+<!-- LEGAL -->
+<div id="legal" class="container hidden">
+<div class="card legal">
+<h2 id="legalTitle">Terms</h2>
+<div id="legalText"></div>
+<br><button class="btn-gray" onclick="closeLegal()">Back</button>
+</div>
+</div>
+
+<nav id="nav" class="hidden">
+<div id="navHome" class="active" onclick="showPage('home')">🏠<br>Home</div>
+<div id="navChats" onclick="showPage('chatsPage')">💬<br>Chats</div>
+<div id="navProfile" onclick="showPage('profilePage')">👤<br>Profile</div>
+</nav>
+
+<script>
+let user=null;
+let prevPage='signup';
+function escapeHtml(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function getAge(dob){let b=new Date(dob);let today=new Date();let age=today.getFullYear()-b.getFullYear();let m=today.getMonth()-b.getMonth();if(m<0||(m==0&&today.getDate()<b.getDate())) age--;return age;}
+function getUsers(){try{return JSON.parse(localStorage.getItem('watalite_users')||'[]')}catch(e){return []}}
+function saveUsers(u){localStorage.setItem('watalite_users',JSON.stringify(u))}
+
+function signup(){
+let f=document.getElementById('first').value.trim();
+let l=document.getElementById('last').value.trim();
+let dob=document.getElementById('dob').value;
+let gender=document.getElementById('gender').value;
+let p=document.getElementById('phone').value.trim();
+let pw=document.getElementById('pass').value;
+let agree=document.getElementById('agree').checked;
+let err=document.getElementById('signupError');
+err.classList.add('hidden');
+if(!f||!l||!dob||!gender||!p||pw.length<6){err.textContent='Fill all fields, password min 6';err.classList.remove('hidden');return;}
+if(getAge(dob)<18){document.getElementById('ageError').classList.remove('hidden');return;}
+if(!agree){err.textContent='Please agree to Terms and Privacy';err.classList.remove('hidden');return;}
+let users=getUsers();
+if(users.find(u=>u.phone===p)){err.textContent='This phone is already registered. Please Log in.';err.classList.remove('hidden');return;}
+user={name:f+' '+l, first:f, phone:p, pass:pw, gender:gender, dob:dob};
+users.push(user); saveUsers(users);
+localStorage.setItem('watalite_current',p);
+showHome();
+}
+function login(){
+let p=document.getElementById('loginPhone').value.trim();
+let pw=document.getElementById('loginPass').value;
+let users=getUsers();
+let found=users.find(u=>u.phone===p && u.pass===pw);
+if(found){user=found;localStorage.setItem('watalite_current',p);showHome();}
+else{document.getElementById('loginError').classList.remove('hidden');}
+}
+function showLogin(){hideAll();document.getElementById('login').classList.remove('hidden');}
+function showSignup(){hideAll();document.getElementById('signup').classList.remove('hidden');}
+function hideAll(){['signup','login','home','chatsPage','profilePage','legal'].forEach(id=>document.getElementById(id).classList.add('hidden'));}
+function showHome(){hideAll();document.getElementById('home').classList.remove('hidden');document.getElementById('nav').classList.remove('hidden');document.getElementById('welcome').innerText='Hello '+user.first+' 👋';updateProfile();}
+function showPage(page){hideAll();document.getElementById(page).classList.remove('hidden');document.getElementById('nav').classList.remove('hidden');document.querySelectorAll('nav div').forEach(d=>d.classList.remove('active'));if(page==='home')document.getElementById('navHome').classList.add('active');if(page==='chatsPage')document.getElementById('navChats').classList.add('active');if(page==='profilePage')document.getElementById('navProfile').classList.add('active');}
+function updateProfile(){if(!user)return;document.getElementById('profileName').innerText=user.name;document.getElementById('profilePhone').innerText=user.phone;document.getElementById('profileAvatar').innerText=user.first.charAt(0).toUpperCase();}
+function logout(){user=null;localStorage.removeItem('watalite_current');document.getElementById('nav').classList.add('hidden');showSignup();}
+function post(){
+let t=document.getElementById('postText').value.trim();
+if(!t)return;
+let d=document.createElement('div');
+d.style.cssText='border-top:1px solid #eee;padding:10px 0';
+let b=document.createElement('b'); b.textContent=user.name; d.appendChild(b);
+let br=document.createElement('br'); d.appendChild(br);
+let txt=document.createElement('span'); txt.textContent=t; d.appendChild(txt);
+let act=document.createElement('div'); act.className='actions';
+act.innerHTML='<span onclick="this.classList.toggle(\'active\')">❤️ Like</span><span>💬 Comment</span><span>↗️ Share</span>';
+d.appendChild(act);
+document.getElementById('posts').prepend(d);
+document.getElementById('postText').value='';
+}
+function goLive(){document.getElementById('liveArea').innerHTML='<div class="live-box">🔴 LIVE<br><br>'+escapeHtml(user.name)+' is Live now<br><br><button class="btn-red" onclick="endLive()">End Live</button></div>';}
+function endLive(){document.getElementById('liveArea').innerHTML='';}
+function openLegal(type){
+prevPage=document.getElementById('home').classList.contains('hidden')?'signup':'home';
+hideAll();document.getElementById('legal').classList.remove('hidden');
+document.getElementById('legalTitle').innerText=type=='terms'?'Terms of Service':'Privacy Policy';
+document.getElementById('legalText').innerText=type=='terms'?'WataLite is for 18+ and above. Be respectful. No hate, no illegal content. You are responsible for what you post.':'WataLite stores your data on your device for this demo. We do not sell your data. You can delete your account anytime.';
+}
+function closeLegal(){hideAll();if(prevPage==='home'&&user){showHome();}else{document.getElementById('signup').classList.remove('hidden');}}
+// Auto-login if remembered
+window.onload=function(){let cur=localStorage.getItem('watalite_current');if(cur){let u=getUsers().find(x=>x.phone===cur);if(u){user=u;showHome();}}}
+</script>
+</body>
+</html>
