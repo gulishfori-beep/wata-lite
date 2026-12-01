@@ -6,6 +6,27 @@
 <style>
 *{box-sizing:border-box;font-family:Arial,sans-serif}
 body{margin:0;background:#eef3f5;padding-bottom:75px}
+/* --- NEW SIGNUP DESIGN --- */
+.signup-wrap{background:#0a2e4a;background-image:radial-gradient(circle at 10% 10%, rgba(255,255,255,.15) 1px, transparent 1px);background-size:22px 22px;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;margin:-12px -12px 0}
+.signup-card{width:100%;max-width:420px;background:#fff;border-radius:28px 28px 24px 24px;overflow:hidden;box-shadow:0 20px 40px rgba(0,0,0,.4)}
+.signup-header{background:#0f4a68;color:#fff;padding:18px 20px;display:flex;align-items:center;gap:16px;font-size:24px;font-weight:bold}
+.signup-header span{font-size:28px;cursor:pointer}
+.signup-body{padding:22px 22px 20px}
+.signup-body h1{font-size:36px;line-height:1;margin:0}
+.signup-sub{color:#666;font-size:15px;margin:6px 0 16px}
+.signup-body label{display:block;font-weight:bold;font-size:15px;margin:14px 0 5px}
+.signup-body input,.signup-body select{width:100%;padding:11px 12px;border:1.2px solid #777;border-radius:8px;font-size:15px;outline:none;background:#fff}
+.signup-body input:focus,.signup-body select:focus{border-color:#0f4a68}
+.signup-row{display:flex;gap:12px}.signup-row>div{flex:1}
+.phone-wrap{display:flex;align-items:center;border:1.2px solid #777;border-radius:8px;overflow:hidden}
+.phone-wrap span{padding-left:8px;font-size:15px;white-space:nowrap}
+.phone-wrap input{border:none;padding-left:6px}
+.pass-wrap{position:relative}.pass-wrap i{position:absolute;right:10px;top:11px;cursor:pointer;font-style:normal}
+.signup-warning{color:#b4232a;font-weight:bold;font-size:15px;margin:14px 0;text-align:center}
+.signup-btn{width:100%;background:#ffcc00;border:none;padding:14px;border-radius:8px;font-size:19px;font-weight:bold;cursor:pointer}
+.signup-login{text-align:center;margin-top:14px;font-size:14px}.signup-login a{color:#0f6a7a;font-weight:bold;cursor:pointer}
+.signup-label{color:#fff;font-size:22px;font-weight:bold;margin-top:18px;text-align:center}
+/* --- MAIN APP --- */
 .header{background:#0f4c5c;color:white;text-align:center;padding:14px;font-size:26px;font-weight:bold;position:relative}
 .header span{color:#ffcc00}
 .bell{position:absolute;right:14px;top:12px;font-size:22px;cursor:pointer}
@@ -51,29 +72,38 @@ input.chat-input{flex:1;padding:10px;border-radius:20px;border:1px solid #ddd;ou
 </head>
 <body>
 
-<div class="header">Wata<span>Lite</span>
-  <div class="bell" onclick="toggleNotif()">🔔<span class="bell-count" id="bellCount" style="display:none;">0</span></div>
-</div>
-<div class="notif-box" id="notifBox">
-  <h3 style="margin-bottom:4px;">🔔 Notifications</h3>
-  <div id="notifList"></div>
-  <button class="btn btn-full" style="margin-top:8px;" onclick="clearNotif()">Clear All</button>
-</div>
-<div class="slogan">A strong tool for bringing people together if used wisely</div>
+<div class="header" id="mainHeader" style="display:none;">Wata<span>Lite</span><div class="bell" onclick="toggleNotif()">🔔<span class="bell-count" id="bellCount" style="display:none;">0</span></div></div>
+<div class="notif-box" id="notifBox"><h3 style="margin-bottom:4px;">🔔 Notifications</h3><div id="notifList"></div><button class="btn btn-full" style="margin-top:8px;" onclick="clearNotif()">Clear All</button></div>
+<div class="slogan" id="mainSlogan" style="display:none;">A strong tool for bringing people together if used wisely</div>
 
-<!-- SIGN UP -->
+<!-- SIGN UP - YOUR NEW DESIGN, NOW FIXED -->
 <div id="page-signup" class="page show">
-  <div class="card">
-    <h3>Join WataLite</h3>
-    <p style="font-size:14px;color:#666;margin:0 0 10px;">Create your account with YOUR own name</p>
-    <input class="field" id="joinName" placeholder="Your Full Name">
-    <input class="field" id="joinPhone" placeholder="Phone Number - +211 9XX XXX XXX">
-    <input class="field" id="joinPass" type="password" placeholder="Password (min 6)">
-    <p style="font-size:13px;color:#d00;font-weight:bold;text-align:center;">WataLite is for 18+ and above</p>
-    <p id="joinError" style="font-size:13px;color:#d00;font-weight:bold;text-align:center;display:none;"></p>
-    <button class="btn btn-full" onclick="join()">Create Account</button>
-    <span class="link" onclick="showAuth('login')">Already have account? Login</span>
-    <p class="footer">© 2026 WataLite. All Rights Reserved.<br>Built in Juba, South Sudan by Richard Gulish.</p>
+  <div class="signup-wrap">
+    <div class="signup-card">
+      <div class="signup-header"><span onclick="showAuth('login')">&#8249;</span> Create Account</div>
+      <div class="signup-body">
+        <h1>Join Wata Lite</h1>
+        <p class="signup-sub">Create your account to get started</p>
+        <label>First Name</label>
+        <input type="text" placeholder="First Name" id="firstName">
+        <label>Last Name</label>
+        <input type="text" placeholder="Last Name" id="lastName">
+        <label>Birthday</label>
+        <input type="date" id="birthday">
+        <label>Gender</label>
+        <select id="gender"><option value="">Select gender</option><option>Male</option><option>Female</option><option>Other</option></select>
+        <div class="signup-row">
+          <div><label>Phone Number</label><div class="phone-wrap"><span>🇸🇸 +211</span><input type="tel" placeholder="9XX XXX XXX" id="joinPhone"></div></div>
+          <div><label>Password</label><div class="pass-wrap"><input type="password" placeholder="••••••••" id="joinPass"><i onclick="togglePass()">👁️</i></div></div>
+        </div>
+        <p class="signup-warning">WataLite is for 18 years and above only</p>
+        <p id="joinError" style="font-size:13px;color:#b4232a;font-weight:bold;text-align:center;display:none;"></p>
+        <button class="signup-btn" onclick="createAccount()">Create Account</button>
+        <p class="signup-login">Already have an account? <a onclick="showAuth('login')">Log in</a></p>
+        <p class="footer">© 2026 WataLite. All Rights Reserved.<br>Built in Juba, South Sudan by Richard Gulish.</p>
+      </div>
+    </div>
+    <p class="signup-label">Sign Up</p>
   </div>
 </div>
 
@@ -81,7 +111,7 @@ input.chat-input{flex:1;padding:10px;border-radius:20px;border:1px solid #ddd;ou
 <div id="page-login" class="page">
   <div class="card">
     <h3>Login to WataLite</h3>
-    <input class="field" id="loginPhone" placeholder="Phone Number">
+    <input class="field" id="loginPhone" placeholder="Phone Number - 9XX XXX XXX">
     <input class="field" id="loginPass" type="password" placeholder="Password">
     <p id="loginError" style="font-size:13px;color:#d00;font-weight:bold;text-align:center;display:none;"></p>
     <button class="btn btn-full" onclick="login()">Login</button>
@@ -92,21 +122,9 @@ input.chat-input{flex:1;padding:10px;border-radius:20px;border:1px solid #ddd;ou
 
 <!-- FEED -->
 <div id="page-feed" class="page">
-  <div class="card">
-    <div class="post-box">
-      <div class="avatar" id="myAvatar">?</div>
-      <input class="input" id="postInput" placeholder="What's on your mind?">
-      <button class="btn" onclick="addPost()">Post</button>
-    </div>
-    <div class="warning">It can be harmful to others, otherwise</div>
-    <div class="go-live" onclick="alert('Go Live - Camera will open')">🔴 Go Live</div>
-  </div>
+  <div class="card"><div class="post-box"><div class="avatar" id="myAvatar">?</div><input class="input" id="postInput" placeholder="What's on your mind?"><button class="btn" onclick="addPost()">Post</button></div><div class="warning">It can be harmful to others, otherwise</div><div class="go-live" onclick="alert('Go Live - Camera will open')">🔴 Go Live</div></div>
   <div id="feed"></div>
-  <div class="card">
-    <h3>How to use WataLite</h3>
-    <p style="font-size:14px;line-height:1.6;">1. Tap <b>What's on your mind?</b> to post<br>2. Tap <b>Post</b> to share<br>3. Tap <b>Go Live</b> to go live<br>4. Tap <b>Add Friend</b> to add people<br>5. Tap <b>🔍 Search</b> to find friends<br>6. Tap <b>🔔 Bell</b> to see notifications<br>7. Be kind - <b>It can be harmful to others, otherwise</b></p>
-    <p class="footer">© 2026 WataLite. All Rights Reserved.<br>Built in Juba, South Sudan by Richard Gulish.</p>
-  </div>
+  <div class="card"><h3>How to use WataLite</h3><p style="font-size:14px;line-height:1.6;">1. Tap <b>What's on your mind?</b> to post<br>2. Tap <b>Post</b> to share<br>3. Tap <b>Go Live</b> to go live<br>4. Tap <b>Add Friend</b> to add people<br>5. Tap <b>🔍 Search</b> to find friends<br>6. Tap <b>🔔 Bell</b> to see notifications<br>7. Be kind - <b>It can be harmful to others, otherwise</b></p><p class="footer">© 2026 WataLite. All Rights Reserved.<br>Built in Juba, South Sudan by Richard Gulish.</p></div>
 </div>
 
 <!-- ADD FRIEND + SEARCH -->
@@ -145,16 +163,8 @@ input.chat-input{flex:1;padding:10px;border-radius:20px;border:1px solid #ddd;ou
 
 <!-- CHATS -->
 <div id="page-chats" class="page">
-  <div class="card">
-    <h3>💬 Chats</h3>
-    <div class="chat-row" onclick="openChat('WataLite User')"><div class="avatar" style="background:#1a8a8a;color:white;">W</div><div class="info"><b>WataLite User</b><br><span style="font-size:12px;color:#888;">Hey, are you joining... • 2h</span></div><span class="dot">2</span></div>
-    <div class="chat-row" onclick="openChat('Friend in Juba')"><div class="avatar" style="background:#ffcc00;">J</div><div class="info"><b>Friend in Juba</b><br><span style="font-size:12px;color:#888;">Sent you a photo • 4h</span></div></div>
-  </div>
-  <div class="card" id="chatBox" style="display:none;">
-    <h3 id="chatName">Chat</h3>
-    <div id="chatMessages" style="min-height:60px;font-size:14px;"></div>
-    <div style="display:flex;gap:8px;margin-top:10px;"><input class="chat-input" id="chatInput" placeholder="Type a message..."><button class="btn" onclick="sendChat()">Send</button></div>
-  </div>
+  <div class="card"><h3>💬 Chats</h3><div class="chat-row" onclick="openChat('WataLite User')"><div class="avatar" style="background:#1a8a8a;color:white;">W</div><div class="info"><b>WataLite User</b><br><span style="font-size:12px;color:#888;">Hey, are you joining... • 2h</span></div><span class="dot">2</span></div><div class="chat-row" onclick="openChat('Friend in Juba')"><div class="avatar" style="background:#ffcc00;">J</div><div class="info"><b>Friend in Juba</b><br><span style="font-size:12px;color:#888;">Sent you a photo • 4h</span></div></div></div>
+  <div class="card" id="chatBox" style="display:none;"><h3 id="chatName">Chat</h3><div id="chatMessages" style="min-height:60px;font-size:14px;"></div><div style="display:flex;gap:8px;margin-top:10px;"><input class="chat-input" id="chatInput" placeholder="Type a message..."><button class="btn" onclick="sendChat()">Send</button></div></div>
 </div>
 
 <!-- PROFILE -->
@@ -167,6 +177,7 @@ input.chat-input{flex:1;padding:10px;border-radius:20px;border:1px solid #ddd;ou
     <p id="msg" style="font-size:13px;color:green;"></p>
     <h2 style="margin:12px 0 2px;" id="profileName">Your Name</h2>
     <p style="color:#888;margin:0;" id="profilePhone"></p>
+    <p style="color:#888;margin:4px 0;font-size:13px;" id="profileExtra"></p>
     <div id="profileBadge" style="display:inline-block;background:#0f4c5c;color:white;padding:6px 14px;border-radius:20px;font-weight:bold;font-size:13px;margin:10px 0;">Member of WataLite</div>
     <p style="font-size:15px;">Connecting South Sudan to the world.</p>
     <h3 style="text-align:left;">How to change your profile picture:</h3>
@@ -192,120 +203,71 @@ function isFounder(name){return name && name.trim().toLowerCase()===FOUNDER_NAME
 function hashPass(p){return btoa(p);}
 function getUsers(){return JSON.parse(localStorage.getItem('wataUsers')||'[]');}
 function saveUsers(u){localStorage.setItem('wataUsers',JSON.stringify(u));}
+function togglePass(){const p=document.getElementById('joinPass');p.type=p.type==='password'?'text':'password';}
+function getAge(birth){
+  const b=new Date(birth), t=new Date();
+  let age=t.getFullYear()-b.getFullYear();
+  const m=t.getMonth()-b.getMonth();
+  if(m<0||(m===0&&t.getDate()<b.getDate())) age--;
+  return age;
+}
 function showAuth(which){
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));
   document.getElementById(which==='login'?'page-login':'page-signup').classList.add('show');
+  const isAuth=which==='login'||which==='signup';
+  document.getElementById('mainHeader').style.display=isAuth?'none':'block';
+  document.getElementById('mainSlogan').style.display=isAuth?'none':'block';
   document.getElementById('bottomNav').style.display='none';
 }
 function enterApp(){
+  document.getElementById('mainHeader').style.display='block';
+  document.getElementById('mainSlogan').style.display='block';
   document.getElementById('bottomNav').style.display='flex';
   updateProfileUI();renderLiveScores();renderPosts();renderNotif();
   showPage('feed');
 }
-function join(){
-  const name=document.getElementById('joinName').value.trim();
-  const phone=document.getElementById('joinPhone').value.trim();
+function createAccount(){
+  const first=document.getElementById('firstName').value.trim();
+  const last=document.getElementById('lastName').value.trim();
+  const birthday=document.getElementById('birthday').value;
+  const gender=document.getElementById('gender').value;
+  const phoneRaw=document.getElementById('joinPhone').value.trim();
   const pass=document.getElementById('joinPass').value;
   const err=document.getElementById('joinError');
   err.style.display='none';
-  if(!name||!phone||pass.length<6){err.textContent='Fill all fields, password min 6';err.style.display='block';return;}
+  if(!first||!last||!birthday||!gender||!phoneRaw||!pass){err.textContent='Please fill all fields';err.style.display='block';return;}
+  if(pass.length<6){err.textContent='Password must be min 6 characters';err.style.display='block';return;}
+  if(getAge(birthday)<18){err.textContent='Sorry, WataLite is for 18 years and above only';err.style.display='block';return;}
+  const phone='+211 '+phoneRaw;
+  const name=first+' '+last;
   let users=getUsers();
-  if(users.find(u=>u.phone===phone)){err.textContent='This phone already has an account. Please Login.';err.style.display='block';return;}
-  users.push({name,phone,pass:hashPass(pass)});saveUsers(users);
+  if(users.find(u=>u.phone===phone)){err.textContent='This phone already has an account. Please Log in.';err.style.display='block';return;}
+  users.push({name,phone,pass:hashPass(pass),birthday,gender});
+  saveUsers(users);
   myName=name;
-  localStorage.setItem('wataLiteName',name);localStorage.setItem('wataLitePhone',phone);localStorage.setItem('wataLiteLoggedIn','1');
-  addNotif('👋 Welcome to WataLite, '+name+'!');
+  localStorage.setItem('wataLiteName',name);localStorage.setItem('wataLitePhone',phone);localStorage.setItem('wataLiteLoggedIn','1');localStorage.setItem('wataLiteGender',gender);localStorage.setItem('wataLiteBirthday',birthday);
+  addNotif('👋 Welcome to WataLite, '+first+'!');
   enterApp();
 }
+function join(){createAccount();}
 function login(){
-  const phone=document.getElementById('loginPhone').value.trim();
+  const phoneRaw=document.getElementById('loginPhone').value.trim();
   const pass=document.getElementById('loginPass').value;
   const err=document.getElementById('loginError');
   err.style.display='none';
+  const phone=phoneRaw.startsWith('+211')?phoneRaw:'+211 '+phoneRaw;
   const users=getUsers();
-  const user=users.find(u=>u.phone===phone && u.pass===hashPass(pass));
+  const user=users.find(u=>u.phone===phone && u.pass===hashPass(pass)) || users.find(u=>u.phone===phoneRaw && u.pass===hashPass(pass));
   if(!user){err.textContent='Wrong phone or password';err.style.display='block';return;}
   myName=user.name;
   localStorage.setItem('wataLiteName',user.name);localStorage.setItem('wataLitePhone',user.phone);localStorage.setItem('wataLiteLoggedIn','1');
+  if(user.gender) localStorage.setItem('wataLiteGender',user.gender);
+  if(user.birthday) localStorage.setItem('wataLiteBirthday',user.birthday);
   addNotif('👋 Welcome back, '+myName+'!');
   enterApp();
 }
 function updateProfileUI(){
   const firstLetter=(myName||'?').charAt(0).toUpperCase();
   document.getElementById('profileName').textContent=myName;
-  document.getElementById('profilePhone').textContent=localStorage.getItem('wataLitePhone')||'';
-  document.getElementById('myAvatar').textContent=firstLetter;
-  const badge=document.getElementById('profileBadge');
-  if(isFounder(myName)){badge.textContent='Founder of WataLite';badge.style.background='#ffcc00';badge.style.color='#0f4c5c';}
-  else{badge.textContent='Member of WataLite';badge.style.background='#0f4c5c';badge.style.color='white';}
-  if(!localStorage.getItem('wataLiteProfilePic')){document.getElementById('profilePic').textContent=firstLetter;}
-  const btn=document.getElementById('showAddScoreBtn');
-  const note=document.getElementById('scoreNote');
-  if(isFounder(myName)){btn.style.display='block';note.style.display='none';}
-  else{btn.style.display='none';note.style.display='block';}
-}
-function showPage(n){document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));document.querySelectorAll('.bottom-nav div').forEach(d=>d.classList.remove('active'));document.getElementById('page-'+n).classList.add('show');document.getElementById('nav-'+n).classList.add('active');document.getElementById('notifBox').style.display='none';}
-// --- FRIEND SEARCH ---
-function searchFriends(){
-  const q=document.getElementById('friendSearch').value.toLowerCase().trim();
-  let found=0;
-  document.querySelectorAll('#friendList .friend-row').forEach(row=>{
-    const name=row.getAttribute('data-name').toLowerCase();
-    if(name.includes(q)){row.style.display='flex';found++;}
-    else{row.style.display='none';}
-  });
-  document.getElementById('noFriendMsg').style.display=found===0?'block':'none';
-}
-// --- NOTIFICATIONS ---
-function getNotifs(){return JSON.parse(localStorage.getItem('wataNotifs')||'[]');}
-function addNotif(text){
-  let n=getNotifs();
-  n.unshift({text,time:'Just now'});
-  localStorage.setItem('wataNotifs',JSON.stringify(n.slice(0,20)));
-  renderNotif();
-}
-function renderNotif(){
-  const list=document.getElementById('notifList');
-  const count=document.getElementById('bellCount');
-  const n=getNotifs();
-  list.innerHTML='';
-  if(n.length===0){list.innerHTML='<p style="color:#888;font-size:14px;text-align:center;">No notifications yet</p>';}
-  n.forEach(item=>{
-    const d=document.createElement('div');d.className='notif-item';d.textContent=item.text+' • '+item.time;list.appendChild(d);
-  });
-  const unread=parseInt(localStorage.getItem('wataNotifUnread')||'0');
-  if(unread>0){count.style.display='block';count.textContent=unread;}
-  else{count.style.display='none';}
-}
-function toggleNotif(){
-  const box=document.getElementById('notifBox');
-  const isOpen=box.style.display==='block';
-  box.style.display=isOpen?'none':'block';
-  if(!isOpen){localStorage.setItem('wataNotifUnread','0');renderNotif();}
-}
-function clearNotif(){localStorage.setItem('wataNotifs','[]');localStorage.setItem('wataNotifUnread','0');renderNotif();}
-function bumpUnread(){let u=parseInt(localStorage.getItem('wataNotifUnread')||'0');localStorage.setItem('wataNotifUnread',String(u+1));renderNotif();}
-function addFriend(b,name){
-  b.textContent='✓ Friends';b.classList.add('added');b.disabled=true;
-  addNotif('✅ You are now friends with '+name);
-  bumpUnread();
-}
-function getPosts(){return JSON.parse(localStorage.getItem('wataPosts')||'[]');}
-function renderPosts(){
-  const feed=document.getElementById('feed');feed.innerHTML='';
-  getPosts().forEach(p=>{
-    const c=document.createElement('div');c.className='card';
-    const top=document.createElement('div');top.className='post-box';
-    const av=document.createElement('div');av.className='avatar';
-    const s=localStorage.getItem('wataLiteProfilePic');
-    if(p.by===myName && s){const img=document.createElement('img');img.src=s;av.appendChild(img);} else {av.textContent=p.by.charAt(0).toUpperCase();}
-    const meta=document.createElement('div');
-    const nEl=document.createElement('p');nEl.className='name';nEl.textContent=p.by;
-    const tEl=document.createElement('p');tEl.className='time';tEl.textContent=p.time;
-    meta.appendChild(nEl);meta.appendChild(tEl);top.appendChild(av);top.appendChild(meta);
-    const txt=document.createElement('p');txt.className='post-text';txt.textContent=p.text;
-    const act=document.createElement('div');act.className='actions';act.innerHTML='<span>👍 Like</span><span>💬 Comment</span><span>↗️ Share</span>';
-    c.appendChild(top);c.appendChild(txt);c.appendChild(act);feed.appendChild(c);
-  });
-}
-function addPost(
+  document.getElem
+ 
