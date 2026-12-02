@@ -6,13 +6,15 @@
 <title>WataLite - Global</title>
 <style>
 *{box-sizing:border-box;font-family:Arial,sans-serif}
-body{margin:0;background:#F0F2F5;padding-bottom:90px}
+body{margin:0;background:#F0F2F5;padding-bottom:85px}
 .header{background:#0A3D62;color:#fff;text-align:center;padding:13px;font-size:26px;font-weight:bold;position:sticky;top:0;z-index:20}
 .header span{color:#FFC800}
-.offline{background:#ffcc00;color:#0A3D62;text-align:center;padding:7px;font-size:12px;font-weight:bold;display:none}
+.offline{background:#FFC800;color:#0A3D62;text-align:center;padding:7px;font-size:12px;font-weight:bold;display:none}
 .offline.show{display:block}
 .card{background:#fff;margin:12px;padding:15px;border-radius:14px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
 .field{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin:6px 0;font-size:15px;outline:none;background:#fff}
+.field.invalid,select.field.invalid{border:2px solid #e60000!important;background:#ffeeee!important;animation:shake .3s}
+@keyframes shake{0%{transform:translateX(0)}25%{transform:translateX(-5px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}100%{transform:translateX(0)}}
 label{font-weight:bold;font-size:14px;display:block;margin-top:8px}
 .btn{background:#FFC800;border:none;padding:13px;border-radius:10px;font-weight:bold;font-size:16px;width:100%;cursor:pointer}
 .btn-blue{background:#0A3D62;color:#fff}
@@ -23,11 +25,9 @@ label{font-weight:bold;font-size:14px;display:block;margin-top:8px}
 .footer{font-size:11px;color:#888;text-align:center;margin-top:12px}
 .page{display:none}.page.show{display:block}
 .row{display:flex;gap:8px}.row>*{flex:1}
-.phone-row{display:flex;gap:8px}
-.phone-row select{flex:1.6}.phone-row input{flex:2}
+.phone-row{display:flex;gap:8px}.phone-row select{flex:1.6}.phone-row input{flex:2}
 .country-list{max-height:180px;overflow:auto;border:1px solid #ddd;border-radius:10px;display:none;background:#fff}
 .country-list div{padding:9px 10px;cursor:pointer;font-size:14px;border-bottom:1px solid #eee}
-.country-list div:hover{background:#F0F2F5}
 .avatar{width:46px;height:46px;border-radius:50%;background:#0A3D62;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:20px;flex-shrink:0;overflow:hidden}
 .avatar img{width:100%;height:100%;object-fit:cover}
 .post-box{display:flex;gap:10px;align-items:center}
@@ -42,8 +42,8 @@ label{font-weight:bold;font-size:14px;display:block;margin-top:8px}
 .bell-count{position:absolute;top:-6px;right:-8px;background:#e60000;color:#fff;font-size:11px;padding:1px 6px;border-radius:10px}
 .notif-box{position:fixed;top:56px;right:10px;left:10px;background:#fff;border-radius:14px;box-shadow:0 4px 16px rgba(0,0,0,.2);z-index:99;padding:12px;display:none;max-height:320px;overflow:auto}
 .notif-item{padding:10px 0;border-bottom:1px solid #eee;font-size:14px}
-.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:8px 0;border-top:1px solid #ddd;overflow-x:auto}
-.bottom-nav div{text-align:center;font-size:11px;color:#666;cursor:pointer;min-width:52px;padding:0 4px;white-space:nowrap}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:8px 0;border-top:1px solid #ddd}
+.bottom-nav div{text-align:center;font-size:11px;color:#666;cursor:pointer;min-width:55px}
 .bottom-nav .active{color:#0A3D62;font-weight:bold}
 .post-text{font-size:16px;line-height:1.5;white-space:pre-wrap}
 .actions{display:flex;justify-content:space-around;border-top:1px solid #eee;padding-top:10px;font-size:14px;color:#555}
@@ -60,7 +60,6 @@ label{font-weight:bold;font-size:14px;display:block;margin-top:8px}
 .score-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #eee}
 .score{background:#0A3D62;color:#fff;padding:4px 10px;border-radius:8px;font-weight:bold}
 .live{color:#e60000;font-weight:bold;font-size:12px}
-.reel-box{background:#000;color:#fff;border-radius:14px;padding:26px 14px;text-align:center;margin:10px 0}
 </style>
 </head>
 <body>
@@ -68,14 +67,13 @@ label{font-weight:bold;font-size:14px;display:block;margin-top:8px}
 <div class="offline" id="offlineBar">⚠️ Offline Mode — You are offline, WataLite still works</div>
 <div class="notif-box" id="notifBox"><h3>🔔 Notifications</h3><div id="notifList"></div><button class="btn" style="margin-top:8px" onclick="clearNotif()">Clear All</button></div>
 
-<!-- SIGN UP -->
 <div id="page-signup" class="page show">
 <div class="card">
 <h2 style="margin:0">Join WataLite</h2><p style="color:#666;font-size:14px">Create your global account — Adults Only 18+</p>
-<label>First Name *</label><input class="field" id="suFirst" placeholder="First Name" autocomplete="given-name">
-<label>Last Name / Surname *</label><input class="field" id="suLast" placeholder="Last Name / Surname" autocomplete="family-name">
+<label>First Name *</label><input class="field" id="suFirst" placeholder="First Name">
+<label>Last Name / Surname *</label><input class="field" id="suLast" placeholder="Last Name / Surname">
 <label>Birthday *</label><div class="row"><select class="field" id="suDay"><option value="">Day</option></select><select class="field" id="suMonth"><option value="">Month</option></select><select class="field" id="suYear"><option value="">Year</option></select></div>
-<label>Gender</label><select class="field" id="suGender"><option value="">Select gender (optional)</option><option>Male</option><option>Female</option><option>Custom</option></select>
+<label>Gender *</label><select class="field" id="suGender"><option value="">Select gender</option><option>Male</option><option>Female</option><option>Custom</option></select>
 <label>Phone Number *</label>
 <input class="field" id="countrySearch" placeholder="🔍 Search country / code e.g. Kenya +254" oninput="filterCountries('su')">
 <div class="country-list" id="suCountryList"></div>
@@ -83,20 +81,19 @@ label{font-weight:bold;font-size:14px;display:block;margin-top:8px}
 <label>Password *</label><input class="field" id="suPass" type="password" placeholder="Password (min 6)">
 <p class="red" id="suError"></p>
 <label style="font-weight:normal;font-size:13px"><input type="checkbox" id="suAgree" style="width:auto" checked> I agree to Terms and Privacy</label><br>
-<button class="btn" id="suBtn" onclick="doSignup()">Create Account</button>
+<button class="btn" id="signupBtn" onclick="doSignup()">Create Account</button>
 <span class="link" onclick="showAuth('login')">Already have an account? Log in</span>
 <p class="footer">© 2026 WataLite. All Rights Reserved.<br>WataLite is an original app. Not affiliated with Facebook / Meta.<br>Built in Juba, South Sudan by Richard Gulish.</p>
 </div>
 </div>
 
-<!-- LOGIN -->
 <div id="page-login" class="page">
 <div class="card">
 <h2 style="margin:0">Welcome back to WataLite</h2><p style="color:#666;font-size:14px">Log in with Phone, Display Name or Email</p>
 <label>Phone OR Display Name OR Email</label>
 <input class="field" id="loginCountrySearch" placeholder="🔍 Search country" oninput="filterCountries('login')">
 <div class="country-list" id="loginCountryList"></div>
-<div class="phone-row"><select class="field" id="loginCountry"></select><input class="field" id="loginId" placeholder="Phone / John Deng / email"></div>
+<div class="phone-row"><select class="field" id="loginCountry"></select><input class="field" id="loginId" placeholder="Phone / Name / email"></div>
 <label>Password</label><input class="field" id="loginPass" type="password" placeholder="Password">
 <p class="red" id="loginError"></p>
 <button class="btn" id="loginBtn" onclick="doLogin()">Log In</button>
@@ -105,14 +102,11 @@ label{font-weight:bold;font-size:14px;display:block;margin-top:8px}
 </div>
 </div>
 
-<!-- 1 FEED -->
 <div id="page-feed" class="page">
 <div class="card"><div class="post-box"><div class="avatar" id="myAvatar">?</div><input class="post-input" readonly placeholder="What's on your mind?" onclick="openCreatePost()"></div><div style="display:flex;gap:8px;margin-top:12px"><button class="btn btn-blue" onclick="openCreatePost()">+ Create Post</button><button class="btn" onclick="goLiveQuick()">🔴 Go Live</button></div></div>
 <div id="feed"></div>
-<div class="card"><h3>How to use WataLite</h3><p style="font-size:14px;line-height:1.6">1. Tap Create Post<br>2. Choose color, mention @<br>3. Tap Go Live to go live<br>4. Add Friend, Message, Live Football, Marketing, Reels from bottom menu</p></div>
 </div>
 
-<!-- CREATE POST -->
 <div id="page-create" class="page">
 <div class="card">
 <div style="display:flex;gap:10px;align-items:center"><div class="avatar" id="createAvatar">?</div><div><b id="createName">User</b><br><span style="font-size:12px;color:#888">🌍 Public • Friends</span></div><span style="margin-left:auto;cursor:pointer;font-size:20px" onclick="showPage('feed')">✕</span></div>
@@ -130,7 +124,6 @@ label{font-weight:bold;font-size:14px;display:block;margin-top:8px}
 </div>
 </div>
 
-<!-- 2 PROFILE -->
 <div id="page-profile" class="page">
 <div class="card" style="text-align:center">
 <div class="profile-big" id="profilePic">?</div><br>
@@ -142,39 +135,27 @@ label{font-weight:bold;font-size:14px;display:block;margin-top:8px}
 <p id="profilePhone" style="color:#888;margin:0"></p>
 <p id="profileBirthday" style="color:#888;margin:4px 0;font-size:13px"></p>
 <p id="profileGender" style="color:#888;margin:0;font-size:13px"></p>
-<div class="badge" id="profileBadge">Member of WataLite • 18+</div>
+<div class="badge">Member of WataLite • 18+</div>
 <p style="font-size:15px">Connecting South Sudan to the world.</p>
 <button onclick="logout()" style="background:#eee;border:none;width:100%;padding:14px;border-radius:10px;font-weight:bold;font-size:16px;margin-top:10px">Log Out</button>
-<p class="footer">© 2026 WataLite. All Rights Reserved.</p>
+<p class="footer">© 2026 WataLite. All Rights Reserved.<br>Built in Juba, South Sudan by Richard Gulish.</p>
 </div>
 </div>
 
-<!-- 3 ADD FRIEND -->
 <div id="page-add" class="page">
 <div class="card"><h3>👥 People You May Know</h3><input class="field" id="friendSearch" placeholder="🔍 Search friends..." oninput="searchFriends()"><div id="friendList"></div><p id="noFriendMsg" style="display:none;text-align:center;color:#888">No friends found.</p></div>
+<div class="card"><h3>✅ My Friends</h3><div id="myFriendsList"><p style="color:#888;text-align:center">No friends yet.</p></div></div>
 </div>
 
-<!-- 4 MESSAGE -->
 <div id="page-chats" class="page">
 <div class="card"><h3>💬 Messages</h3><div id="chatList"></div></div>
-<div class="card" id="chatBox" style="display:none"><h3 id="chatName">Chat</h3><div id="chatMessages" style="min-height:60px;font-size:14px"></div><div style="display:flex;gap:8px;margin-top:10px"><input class="field" id="chatInput" placeholder="Type a message..." style="margin:0"><button class="btn btn-blue" style="width:auto" onclick="sendChat()">Send</button></div></div>
+<div class="card" id="chatBox" style="display:none"><h3 id="chatName">Chat</h3><div id="chatMessages" style="min-height:60px;font-size:14px;max-height:260px;overflow:auto"></div><div style="display:flex;gap:8px;margin-top:10px"><input class="field" id="chatInput" placeholder="Type a message..." style="margin:0"><button class="btn btn-blue" style="width:auto" onclick="sendChat()">Send</button></div></div>
 </div>
 
-<!-- 5 LIVE FOOTBALL -->
 <div id="page-score" class="page">
-<div class="card"><h3>⚽ Live Football</h3><div id="liveList"></div><p id="noLiveMsg" style="text-align:center;color:#888;padding:16px 0">No live matches right now.</p>
+<div class="card"><h3>⚽ LiveScore</h3><div id="liveList"></div><p id="noLiveMsg" style="text-align:center;color:#888;padding:16px 0">No live matches right now.</p>
 <div id="addScoreBox" style="display:none;border-top:1px solid #eee;padding-top:12px"><input class="field" id="team1" placeholder="Team 1 - e.g. Juba FC"><input class="field" id="team2" placeholder="Team 2 - e.g. Kator FC"><input class="field" id="scoreVal" placeholder="Score - e.g. 1 - 0"><input class="field" id="minuteVal" placeholder="Minute - e.g. 67'"><button class="btn btn-blue" onclick="addLiveScore()">Post Live Score</button></div>
-<button class="btn" id="showAddScoreBtn" style="margin-top:10px" onclick="showAddScore()">+ Add Live Match</button><p style="font-size:12px;color:#888;text-align:center">Only Admin can update scores</p></div>
-</div>
-
-<!-- 6 MARKETING -->
-<div id="page-marketing" class="page">
-<div class="card"><h3>🛍️ Marketing / Marketplace</h3><input class="field" id="marketTitle" placeholder="What are you selling? e.g. Phone, Shoes"><input class="field" id="marketPrice" placeholder="Price - e.g. SSP 50,000"><input class="field" id="marketDesc" placeholder="Description"><button class="btn" onclick="addMarket()">Post Product</button><div id="marketList"></div></div>
-</div>
-
-<!-- 7 REELS -->
-<div id="page-reels" class="page">
-<div class="card"><h3>🎬 Reels</h3><div class="reel-box">🎬 WataLite Reels<br><span style="font-size:13px">Short videos from South Sudan</span><br><br><button class="btn" onclick="alert('Reel upload coming — pick video from gallery')">+ Create Reel</button></div><div id="reelList"></div></div>
+<button class="btn" id="showAddScoreBtn" style="margin-top:10px" onclick="showAddScore()">+ Add Live Match</button></div>
 </div>
 
 <div class="bottom-nav" id="bottomNav" style="display:none">
@@ -182,16 +163,35 @@ label{font-weight:bold;font-size:14px;display:block;margin-top:8px}
 <div id="nav-profile" onclick="showPage('profile')">👤<br>Profile</div>
 <div id="nav-add" onclick="showPage('add')">👥<br>Add Friend</div>
 <div id="nav-chats" onclick="showPage('chats')">💬<br>Message</div>
-<div id="nav-score" onclick="showPage('score')">⚽<br>Live Football</div>
-<div id="nav-marketing" onclick="showPage('marketing')">🛍️<br>Marketing</div>
-<div id="nav-reels" onclick="showPage('reels')">🎬<br>Reels</div>
+<div id="nav-score" onclick="showPage('score')">⚽<br>LiveScore</div>
 </div>
 
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
-let currentUser=null, currentChat='', selectedColor='#F0F2F5', newImage=null;
+const firebaseConfig = {
+  apiKey: "PASTE_YOUR_API_KEY",
+  authDomain: "PASTE_YOUR_PROJECT.firebaseapp.com",
+  projectId: "PASTE_YOUR_PROJECT_ID",
+  storageBucket: "PASTE_YOUR_PROJECT.appspot.com",
+  messagingSenderId: "PASTE_YOUR_SENDER_ID",
+  appId: "PASTE_YOUR_APP_ID"
+};
+let db=null, auth=null, USE_FIREBASE=false;
+try{
+  if(firebaseConfig.apiKey && !firebaseConfig.apiKey.includes("PASTE")){
+    firebase.initializeApp(firebaseConfig);
+    db=firebase.firestore(); auth=firebase.auth(); USE_FIREBASE=true;
+  }
+}catch(e){ console.log("Firebase not configured", e); }
+</script>
+
+<script>
+let currentUser=null, currentChat='', currentChatId='', selectedColor='#F0F2F5', newImage=null, unsubFeed=null, unsubScore=null, unsubChat=null;
 const $=id=>document.getElementById(id);
 const COUNTRIES=[
-['🇸🇸 South Sudan','+211'],['🇰🇪 Kenya','+254'],['🇺🇬 Uganda','+256'],['🇹🇿 Tanzania','+255'],['🇷🇼 Rwanda','+250'],['🇧🇮 Burundi','+257'],['🇪🇬 Egypt','+20'],['🇿🇦 South Africa','+27'],['🇳🇬 Nigeria','+234'],['🇬🇭 Ghana','+233'],['🇺🇸 USA / Canada','+1'],['🇬🇧 UK','+44'],['🇮🇳 India','+91'],['🇦🇪 UAE','+971'],['🇸🇦 Saudi Arabia','+966'],['🇹🇷 Turkey','+90'],['🇩🇪 Germany','+49'],['🇫🇷 France','+33'],['🇦🇺 Australia','+61'],['🇪🇹 Ethiopia','+251'],['🇸🇩 Sudan','+249'],['🇨🇩 DR Congo','+243'],['🇨🇬 Congo','+242'],['🇿🇲 Zambia','+260'],['🇿🇼 Zimbabwe','+263'],['🇲🇿 Mozambique','+258'],['🇲🇼 Malawi','+265'],['🇧🇼 Botswana','+267'],['🇳🇦 Namibia','+264'],['🇦🇴 Angola','+244'],['🇲🇦 Morocco','+212'],['🇩🇿 Algeria','+213'],['🇹🇳 Tunisia','+216'],['🇱🇾 Libya','+218']
+['🇸🇸 South Sudan','+211'],['🇰🇪 Kenya','+254'],['🇺🇬 Uganda','+256'],['🇹🇿 Tanzania','+255'],['🇷🇼 Rwanda','+250'],['🇧🇮 Burundi','+257'],['🇪🇬 Egypt','+20'],['🇿🇦 South Africa','+27'],['🇳🇬 Nigeria','+234'],['🇬🇭 Ghana','+233'],['🇺🇸 USA / Canada','+1'],['🇬🇧 UK','+44'],['🇮🇳 India','+91'],['🇦🇪 UAE','+971'],['🇸🇦 Saudi Arabia','+966'],['🇹🇷 Turkey','+90'],['🇩🇪 Germany','+49'],['🇫🇷 France','+33'],['🇦🇺 Australia','+61'],['🇪🇹 Ethiopia','+251'],['🇸🇩 Sudan','+249'],['🇨🇩 DR Congo','+243'],['🇿🇲 Zambia','+260'],['🇿🇼 Zimbabwe','+263'],['🇲🇿 Mozambique','+258'],['🇲🇼 Malawi','+265']
 ];
 for(let i=2;i<=999;i++){ if(!COUNTRIES.find(c=>c[1]==='+'+i)) COUNTRIES.push(['🌍 +'+i,'+'+i]); }
 const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
@@ -220,10 +220,14 @@ function filterCountries(prefix){
   renderCountryList(prefix, COUNTRIES.filter(c=>(c[0]+c[1]).toLowerCase().includes(q)));
 }
 function getAgeFrom(d,m,y){ const b=new Date(y,m-1,d), t=new Date(); let a=t.getFullYear()-b.getFullYear(); const mm=t.getMonth()-b.getMonth(); if(mm<0||(mm==0&&t.getDate()<b.getDate())) a--; return a; }
-function getUsers(){try{return JSON.parse(localStorage.getItem('watalite_users')||'[]')}catch(e){return[]}}
-function saveUsers(u){localStorage.setItem('watalite_users',JSON.stringify(u))}
 function showErr(id,msg){const e=$(id); e.textContent=msg; e.classList.add('show')}
 function hideErr(id){$(id).classList.remove('show')}
+function mark(id,ok){
+  const el=$(id); if(!el) return ok;
+  if(ok) el.classList.remove('invalid');
+  else{ el.classList.add('invalid'); el.addEventListener('input',()=>el.classList.remove('invalid'),{once:true}); el.addEventListener('change',()=>el.classList.remove('invalid'),{once:true}); }
+  return ok;
+}
 function showAuth(w){
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));
   $(w==='login'?'page-login':'page-signup').classList.add('show');
@@ -231,23 +235,27 @@ function showAuth(w){
 }
 function enterApp(){
   $('mainHeader').style.display='block'; $('bottomNav').style.display='flex';
-  updateProfileUI(); renderFeed(); renderFriends(); renderChats(); renderLiveScores(); renderMarket(); renderNotif();
+  updateProfileUI(); startRealtime(); renderFriends(); renderChats(); renderMyFriends();
   showPage('feed');
 }
-function doSignup(){
+function makeEmailFromPhone(phone){ return phone.replace(/[^0-9]/g,'') + '@watalite.app'; }
+function makeEmailFromName(name){ return name.toLowerCase().replace(/[^a-z0-9]/g,'.') + '@watalite.app'; }
+
+async function doSignup(){
   hideErr('suError');
   const first=$('suFirst').value.trim(), last=$('suLast').value.trim();
   const d=$('suDay').value, m=$('suMonth').value, y=$('suYear').value;
   const gender=$('suGender').value, code=$('suCountry').value, phoneRaw=$('suPhone').value.trim(), pass=$('suPass').value;
-  if(!first||!last||!d||!m||!y||!phoneRaw||!pass){showErr('suError','Please fill all required fields'); return;}
-  if(pass.length<6){showErr('suError','Password must be min 6 characters'); return;}
+  let ok=true;
+  ok=mark('suFirst',!!first)&&ok; ok=mark('suLast',!!last)&&ok;
+  ok=mark('suDay',!!d)&&ok; ok=mark('suMonth',!!m)&&ok; ok=mark('suYear',!!y)&&ok;
+  ok=mark('suGender',!!gender)&&ok; ok=mark('suPhone',!!phoneRaw)&&ok; ok=mark('suPass',!!pass)&&ok;
+  if(!ok){ showErr('suError','❌ Please fill all fields — Empty fields are INVALID.'); const f=document.querySelector('.field.invalid'); if(f) f.focus(); return; }
+  if(pass.length<6){ mark('suPass',false); showErr('suError','Password must be min 6 characters'); return; }
   const age=getAgeFrom(d,m,y);
-  if(age<18){showErr('suError','WataLite is for 18 years and above only'); return;}
-  if(!$('suAgree').checked){showErr('suError','Please agree to Terms and Privacy'); return;}
+  if(age<18){ showErr('suError','WataLite is for 18 years and above only. Your age is '+age); return; }
+  if(!$('suAgree').checked){ showErr('suError','Please agree to Terms and Privacy'); return; }
+  if(code==='+211' && phoneRaw.replace(/\D/g,'').length!==9){ mark('suPhone',false); showErr('suError','Phone must be 9 digits for +211'); return; }
   const phone=code+' '+phoneRaw; const name=first+' '+last;
-  let users=getUsers();
-  if(users.find(u=>u.phone===phone||u.name.toLowerCase()===name.toLowerCase())){showErr('suError','This phone or name already has an account. Please Log in.'); return;}
-  const user={name,first,last,dob:{d,m,y,age},gender,phone,code,pass,email:''};
-  users.push(user); saveUsers(users); currentUser=user;
-  localStorage.setIt
+  $('signupBtn').textConte
  
